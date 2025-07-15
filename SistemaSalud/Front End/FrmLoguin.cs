@@ -22,14 +22,14 @@ namespace SistemaSalud.Front_End
         // Variable de clase (fuera del método)
         int contador = 0;
 
-        private void button4_Click(object sender, EventArgs e)
+        private bool animacionYaMostrada = false; // Esto va fuera del método (nivel de clase)
+
+        private async void button4_Click(object sender, EventArgs e)
         {
-            if (contador >= 3)
-            {
-                MessageBox.Show("Has superado el número máximo de intentos.");
-                button4.Enabled = false;
-                return;
-            }
+
+
+
+           
 
             if (string.IsNullOrWhiteSpace(TxtEmail.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
             {
@@ -42,14 +42,26 @@ namespace SistemaSalud.Front_End
                 Email = TxtEmail.Text,
                 Contraseña = txtPassword.Text,
             };
-
+           
             ConexionCitas conexionCitas = new ConexionCitas();
             bool acceso = conexionCitas.ValidarLogin(loguinuser);
 
             if (acceso)
             {
+                
+           
+                if (!animacionYaMostrada)
+                {
+                    ptCargar.Image = Image.FromFile(@"C:\Users\alexy\OneDrive\Imágenes\videos de mundos\videos gif\cargador de Gif.gif"); // Asegúrate que esta ruta exista
+                    ptCargar.Visible = true;
+                    await Task.Delay(2000);
+                    ptCargar.Visible = false;
+
+                    animacionYaMostrada = true; // Marcar que ya se mostró
+                }
                 Form1 form1 = new Form1();
                 form1.ShowDialog();
+
                 this.Close();
             }
             else
@@ -58,28 +70,20 @@ namespace SistemaSalud.Front_End
                 TxtEmail.Clear();
                 txtPassword.Clear();
                 TxtEmail.Focus();
+                MessageBox.Show("El Email o Contraseña no es correcta");
 
-                MessageBox.Show($"Correo o contraseña incorrectos. Intento {contador} de 3");
-
-                if (contador >= 3)
-                {
-                    MessageBox.Show("Has superado el número máximo de intentos.");
-                    button4.Enabled = false;
-                }
             }
+            
         }
 
         private void FrmLoguin_Load(object sender, EventArgs e)
         {
-            try
-            {
+           
+           
                 string rutaImagen = @"C:\Users\alexy\OneDrive\Imágenes\Enfermera.png"; // Cambia esta ruta
                 pictureBox1.Image = Image.FromFile(rutaImagen);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al cargar la imagen: " + ex.Message);
-            }
+           
+          
         }
 
         private void x_Click(object sender, EventArgs e)
@@ -90,7 +94,8 @@ namespace SistemaSalud.Front_End
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-
+            frmRegistro frmRegistro = new frmRegistro();    
+            frmRegistro.ShowDialog();
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
@@ -104,6 +109,17 @@ namespace SistemaSalud.Front_End
         }
 
         private void label20_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmContraseña frmContraseña = new frmContraseña();
+            frmContraseña.ShowDialog();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
         {
 
         }

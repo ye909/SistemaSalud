@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -16,16 +17,36 @@ namespace SistemaSalud.Front_End
 {
     public partial class frmRegistro : Form
     {
+        // Lista persistente a nivel de clase
+        private List<string> archivosGuardados = new List<string>();
+
+        ConexionCitas conexion = new ConexionCitas();
         public frmRegistro()
         {
             InitializeComponent();
+
+            btnSiguiente1.Click += button1_Click;
+       
         }
         private int pasoActual = 0;
+        private RegistroUser nuevoRegistro = new RegistroUser();
         private void button2_Click(object sender, EventArgs e)
         {
-            FrmLoguin frmLoguin = new FrmLoguin();
-            frmLoguin.ShowDialog();
-            this.Close();
+            nuevoRegistro.FechaNacimiento = DtFecha.Value.ToString("yyyy-MM-dd");
+            nuevoRegistro.TelefonoContactoEmergencia = TxtTelefonoContactoEmergencia.Text;
+            nuevoRegistro.ParentescoContactoEmergencia = CbParentescoContactoEmergencia.Text;
+            nuevoRegistro.ApellidosEmergencia = TxtApellidosEmergencia.Text;
+            nuevoRegistro.NombresEmergencia = TxtNombresEmergencia.Text;
+            nuevoRegistro.FechaRegistro = DateTime.Now;
+            nuevoRegistro.RH = CbTipoSangre.ToString(); ;
+
+            // Ahora sí, insertar
+            conexion.insertResgistro(nuevoRegistro);
+            MessageBox.Show("Registro exitoso. Por favor, inicie sesión para continuar.");
+            this.Hide();
+            new FrmLoguin().ShowDialog();
+
+
 
         }
 
@@ -36,76 +57,98 @@ namespace SistemaSalud.Front_End
             CbGenero.Items.Add("Masculino");
             CbGenero.Items.Add("Femenino");
             CbGenero.SelectedIndex = 0;
-            panelAvace1.BackColor = Color.Green;
-    
-        }
 
+
+        }
         private void btnSiguiente_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(TxtApellido.Text))
+            {
+                MessageBox.Show("Valida algun campo esta vasido");
+               
+                return;
 
-           
-        
-
-
-           
+            }
+            if (!int.TryParse(TxtTelefonoR.Text, out int telefono))
+            {
+                MessageBox.Show("El teléfono ingresado no es válido.");
+                return;
+            }
             pasoActual++;
 
             // Limitar el número máximo de pasos
-            if (pasoActual > 2)
-                pasoActual = 2;
-                 // Mostrar el panel correspondiente
+            if (pasoActual > 3)
+                pasoActual = 3;
+
+            // Mostrar el panel correspondiente y el PictureBox
             switch (pasoActual)
             {
                 case 0:
                     PanelRegistro.Visible = true;
-  
                     break;
+
                 case 1:
-                
-                    panel2.Visible = true;
-                    RegistroUser nuevoRegistro = new RegistroUser()
-                    {
-                      Nombres = TxtNombre.Text,
-                      Apellidos = TxtApellido.Text,
-                      TipoDocumento = tipoDocumento2.ToString(),
-                      Documento = TxtDocumentoR.Text,
-                      Direccion = TxtDirecccionR.Text,
-                      Telefono = TxtTelefonoR.Text,
-                      Genero = CbGenero.ValueMember.ToString(),
-                      Email = TxtEmail.Text,
-                        Contraseña = TxtPassword.Text,
-                        Eps = TxtEps.Text,
-                    };
+                    // Guardar datos
+                    nuevoRegistro.Nombres = TxtNombre.Text;
+                    nuevoRegistro.Apellidos = TxtApellido.Text;
+                    nuevoRegistro.TipoDocumento = tipoDocumento2.ToString();
+                    nuevoRegistro.Documento = TxtDocumentoR.Text;
+                    nuevoRegistro.Direccion = TxtDirecccionR.Text;
+                    nuevoRegistro.Telefono = TxtTelefonoR.Text;
+                    nuevoRegistro.Genero = CbGenero.SelectedItem?.ToString();
+                    nuevoRegistro.Email = TxtEmail.Text;
+                    nuevoRegistro.Contraseña = TxtPassword.Text;
+                    nuevoRegistro.Eps = TxtEps.Text;
 
-
-                    ConexionCitas conexion = new ConexionCitas();
-
-                    conexion.insertResgistro(nuevoRegistro);
-                    MessageBox.Show("Registro exitoso. Por favor, inicie sesión para continuar.");
+                    // Mostrar p1
+                    P1.Visible = true;
                     break;
+
                 case 2:
-                    panelArchivos.Visible = true;
-             
+                    // Mostrar p2
+                    P2.Visible = true;
+                    break;
+
+                case 3:
+                    DatosCiente.Visible = true;
+                  
+                    Ralla1.ForeColor = Color.Green;
+
+                    // Mostrar p3
+                    P3.Visible = true;
                     break;
             }
         }
+
         private void validarPanel(){
 
             PanelRegistro.Visible = true;
+            DatosCiente.Visible = false;
             panelArchivos.Visible = false;
-            panel2.Visible = false;
 
         }
 
         private void frmRegistro_Load(object sender, EventArgs e)
         {
             validarPanel();
-        
-   
-      
-          
-        }
 
+
+
+            VerImagen();
+            Imagen();
+        }
+        public void Imagen()
+        {
+            this.P1.Image = this.imBotones.Images[0];
+            this.P2.Image = this.imBotones.Images[1];
+            this.P3.Image = this.imBotones.Images[2];
+        }
+        public void VerImagen()
+        {
+           
+            this.P2.Visible = false;
+            this.P3.Visible = false;
+        }
         private void panelAvace1_Paint(object sender, PaintEventArgs e)
         {
         
@@ -115,43 +158,48 @@ namespace SistemaSalud.Front_End
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+   
             pasoActual++;
 
             // Limitar el número máximo de pasos
-            if (pasoActual > 2)
-                pasoActual = 2;
+            if (pasoActual > 3)
+                pasoActual = 3;
             // Mostrar el panel correspondiente
             switch (pasoActual)
             {
-                case 0:
-                    PanelRegistro.Visible = true;
-              
-                    break;
                 case 1:
-                    panel2.Visible = true;
-                
+                    PanelRegistro.Visible = true;
+                    
                     break;
                 case 2:
                     panelArchivos.Visible = true;
-                    //panelAvace3.BackColor = Color.Green;
-                    panelAvance2.BackColor = Color.Green;
-                    break;
-                   // case 3:
+                    this.P2.Visible = true;
 
-                    //panelAvace3.BackColor = Color.Green;
-                    //panelAvace4.BackColor = Color.Green;
-                    //break;
+                    Ralla1.ForeColor = Color.Green;
+
+             
+                    nuevoRegistro.Rutas = TxtRuta.Text;
+                    nuevoRegistro.Estencion = TxtEstencion.Text;
+                
+                    label7.Visible = true;
+                  
+                    break;
+                case 3:
+                    DatosCiente.Visible = true;
+                    this.P3.Visible = true;
+                    LbRegistro.Visible = false;
+                    Ralla2.ForeColor = Color.Green;
+                    break;
+               
             }
+          
         }
 
         private void label16_Click(object sender, EventArgs e)
         {
 
         }
-        // Lista persistente a nivel de clase
-        private List<string> archivosGuardados = new List<string>();
-
+    
         private void button3_Click(object sender, EventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -189,11 +237,7 @@ namespace SistemaSalud.Front_End
                                 MessageBox.Show($"Error al guardar '{nombreArchivo}': {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                         }
-                        else
-                        {
-                            // Ya fue guardado, puedes ignorarlo o mostrar mensaje si lo deseas
-                            // MessageBox.Show($"El archivo '{nombreArchivo}' ya fue agregado.", "Duplicado", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        }
+                      
                     }
                     else
                     {
@@ -202,43 +246,6 @@ namespace SistemaSalud.Front_End
                 }
             }
         }
-
-        //private void button3_Click(object sender, EventArgs e)
-        //{
-
-
-        //    OpenFileDialog openFileDialog = new OpenFileDialog();
-        //    openFileDialog.Title = "Selecciona archivos PDF";
-        //    openFileDialog.Filter = "Archivos PDF (*.pdf)|*.pdf";
-        //    openFileDialog.Multiselect = true;
-
-        //    if (openFileDialog.ShowDialog() == DialogResult.OK)
-        //    {
-        //        string[] rutasArchivos = openFileDialog.FileNames;
-        //        List<string> rutasValidas = new List<string>();
-
-        //        foreach (string ruta in rutasArchivos)
-        //        {
-        //            string extension = Path.GetExtension(ruta).ToLower();
-        //            if (extension == ".pdf")
-        //            {
-        //                rutasValidas.Add(ruta);
-
-        //            }
-        //            else
-        //            {
-        //                MessageBox.Show($"El archivo '{Path.GetFileName(ruta)}' no es un PDF válido.", "Archivo inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        //            }
-        //        }
-
-        //        if (rutasValidas.Count > 0)
-        //        {
-        //            // Ejemplo: Mostrar todas las rutas en un TextBox multilínea o ListBox
-        //            TxtRuta.Text = string.Join(Environment.NewLine, rutasValidas);
-        //            TxtEstencion.Text = ".pdf";
-        //        }
-        //    }
-        //}
 
 
 
@@ -267,6 +274,59 @@ namespace SistemaSalud.Front_End
         }
 
         private void TxtNombre_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label21_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            button1.Click += button2_Click_1;
+
+
+
+
+
+
+        }
+
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+            // Disminuir el paso actual
+            pasoActual--;
+
+            // Asegurar que el paso no sea menor que 0
+            if (pasoActual < 0)
+                pasoActual = 0;
+
+          
+            // Mostrar el panel correspondiente
+            switch (pasoActual)
+            {
+                case 0:
+                    PanelRegistro.Visible = true;
+                    break;
+
+                case 1:
+                    P2.Visible = false;
+                    panelArchivos.Visible = false;
+                    Ralla2.Visible = false;
+                    break;
+               
+                case 2:
+                    P3.Visible = false;
+                    DatosCiente.Visible = false;
+                    break;
+
+              
+            }
+        }
+
+        private void TxtApellidosEmergencia_TextChanged(object sender, EventArgs e)
         {
 
         }

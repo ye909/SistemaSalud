@@ -16,32 +16,19 @@ namespace SistemaSalud
 {
     public partial class Form1 : Form
     {
-        //private int pasoActual = 0;
+       
         public Form1()
         {
             InitializeComponent();
         }
-
+        private int pasoActual = 0;
         private void Form1_Load(object sender, EventArgs e)
         {
-            //OcultarTodosLosPaneles();
+          
 
-            //
-            //if (panel3 !=null)
-            //{
-            //    panel3.Cursor = Cursors.Arrow;
-            //    panel3.Visible = false;
-            //}
-         
 
         }
-        //private void OcultarTodosLosPaneles()
-        //{
-           
-        //    PanelAgendaCitas.Visible = false;
-        //    PanelRegistro.Visible = false;
-        //    PanelPrincipal.Visible = true;
-        //}
+   
         private void label6_Click(object sender, EventArgs e)
         {
 
@@ -50,27 +37,27 @@ namespace SistemaSalud
         private void button1_Click(object sender, EventArgs e)
         {
 
+            
 
 
 
- 
-            Module.VSCitas nuevaCita = new Module.VSCitas
-            {
-                Nombres = TxtNombres.Text,
-                Apellidos = TxtApellidos.Text,
-                Documento = TxtDocumento.Text,
-                TipoDocumento = tipoDocumento1.ToString(),
-                Telefono = TxtTelefono.Text,
-                Observacion= TxtObservacion.Text,
-                Horario = horarios1.Text, 
-                MotivoCita = TxtMotivoCita.Text,
-                FechaCita = dtpFechaCita.Value.ToString("yyyy-MM-dd HH:mm")
-            };
+            //Module.VSCitas nuevaCita = new Module.VSCitas
+            //{
+            //    Nombres = TxtNombres.Text,
+            //    Apellidos = TxtApellidos.Text,
+            //    Documento = TxtDocumento.Text,
+            //    TipoDocumento = tipoDocumento1.ToString(),
+            //    Telefono = TxtTelefono.Text,
+            //    Observacion= TxtObservacion.Text,
+            //    Horario = horarios1.Text, 
+            //    MotivoCita = TxtMotivoCita.Text,
+            //    FechaCita = dtpFechaCita.Value.ToString("yyyy-MM-dd HH:mm")
+            //};
 
            
-             ConexionBD.ConexionCitas conexionCitas = new ConexionBD.ConexionCitas();
-             conexionCitas.InsertCitas(nuevaCita);
-            this.Close();
+            // ConexionBD.ConexionCitas conexionCitas = new ConexionBD.ConexionCitas();
+            // conexionCitas.InsertCitas(nuevaCita);
+            //this.Close();
         }
 
         private void PanelAgendaMédica_Paint(object sender, PaintEventArgs e)
@@ -132,29 +119,8 @@ namespace SistemaSalud
 
         private void button4_Click_1(object sender, EventArgs e)
         {
-           
 
-            //pasoActual++;
 
-            //if (pasoActual > 2)
-             
-
-            //OcultarTodosLosPaneles();
-
-            //switch (pasoActual)
-            //{
-            //    case 0:
-            //        PanelAgendaCitas.Visible = true;
-            //        break;
-            //    case 1:
-            //        PanelRegistro.Visible = true;
-                
-                 
-            //        break;
-            //    case 2:
-            //        PanelPrincipal.Visible = false;
-            //        break;
-            //}
         }
 
         private void label19_Click(object sender, EventArgs e)
@@ -186,7 +152,42 @@ namespace SistemaSalud
 
         private void button7_Click(object sender, EventArgs e)
         {
-            PanelAgendaCitas.Visible = true;
+          FrmCitas frmCitas = new FrmCitas();
+            Abrirpanel( frmCitas);
+        }
+
+    
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+          FrmHistoria frmHistoria = new FrmHistoria();  
+                        Abrirpanel(frmHistoria);
+        }
+        private void Abrirpanel(object hijo)
+        {
+            if (this.panelControl.Controls.Count > 0)this.panelControl.Controls.Clear();
+            {
+                Form form = hijo as Form;
+                if (form != null)
+                {
+                    form.TopLevel = false;
+                    form.FormBorderStyle = FormBorderStyle.None;
+                    form.Dock = DockStyle.Fill;
+                    this.panelControl.Controls.Add(form);
+                    this.panelControl.Tag = form;
+                    form.Show();
+                }
+            }
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            FrmHistoria historia = new FrmHistoria();
+            Abrirpanel(historia);
         }
     }
 }

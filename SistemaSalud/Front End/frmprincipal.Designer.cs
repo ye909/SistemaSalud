@@ -29,40 +29,40 @@
         private void InitializeComponent()
         {
             this.panel3 = new System.Windows.Forms.Panel();
-            this.button4 = new System.Windows.Forms.Button();
+            this.btnInicio = new System.Windows.Forms.Button();
             this.button8 = new System.Windows.Forms.Button();
             this.PanelPrincipal = new System.Windows.Forms.Panel();
-            this.label20 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.LbTitulo = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.PanelPrincipal.SuspendLayout();
-            this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Navy;
-            this.panel3.Location = new System.Drawing.Point(18, 55);
+            this.panel3.Location = new System.Drawing.Point(151, 72);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(770, 3);
             this.panel3.TabIndex = 25;
             // 
-            // button4
+            // btnInicio
             // 
-            this.button4.BackColor = System.Drawing.Color.Navy;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(666, 12);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(96, 27);
-            this.button4.TabIndex = 19;
-            this.button4.Text = "Inicio seccion";
-            this.button4.UseVisualStyleBackColor = false;
-            this.button4.Click += new System.EventHandler(this.button4_Click);
+            this.btnInicio.BackColor = System.Drawing.Color.Navy;
+            this.btnInicio.FlatAppearance.BorderSize = 0;
+            this.btnInicio.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.btnInicio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInicio.ForeColor = System.Drawing.Color.White;
+            this.btnInicio.Location = new System.Drawing.Point(846, 6);
+            this.btnInicio.Name = "btnInicio";
+            this.btnInicio.Size = new System.Drawing.Size(96, 27);
+            this.btnInicio.TabIndex = 19;
+            this.btnInicio.Text = "Inicio seccion";
+            this.btnInicio.UseVisualStyleBackColor = false;
+            this.btnInicio.Click += new System.EventHandler(this.button4_Click);
             // 
             // button8
             // 
@@ -71,7 +71,7 @@
             this.button8.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
             this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button8.ForeColor = System.Drawing.Color.White;
-            this.button8.Location = new System.Drawing.Point(577, 13);
+            this.button8.Location = new System.Drawing.Point(753, 7);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(87, 26);
             this.button8.TabIndex = 23;
@@ -82,22 +82,32 @@
             // PanelPrincipal
             // 
             this.PanelPrincipal.Controls.Add(this.button8);
-            this.PanelPrincipal.Controls.Add(this.button4);
+            this.PanelPrincipal.Controls.Add(this.btnInicio);
             this.PanelPrincipal.Controls.Add(this.pictureBox1);
-            this.PanelPrincipal.Location = new System.Drawing.Point(12, 61);
+            this.PanelPrincipal.Location = new System.Drawing.Point(12, 81);
             this.PanelPrincipal.Name = "PanelPrincipal";
-            this.PanelPrincipal.Size = new System.Drawing.Size(776, 424);
+            this.PanelPrincipal.Size = new System.Drawing.Size(988, 595);
             this.PanelPrincipal.TabIndex = 1;
+            this.PanelPrincipal.Paint += new System.Windows.Forms.PaintEventHandler(this.PanelPrincipal_Paint);
             // 
-            // label20
+            // pictureBox1
             // 
-            this.label20.AutoSize = true;
-            this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label20.Location = new System.Drawing.Point(309, 31);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(157, 18);
-            this.label20.TabIndex = 28;
-            this.label20.Text = "Hospital San Rafael";
+            this.pictureBox1.Location = new System.Drawing.Point(7, 3);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(978, 580);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 24;
+            this.pictureBox1.TabStop = false;
+            // 
+            // LbTitulo
+            // 
+            this.LbTitulo.AutoSize = true;
+            this.LbTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LbTitulo.Location = new System.Drawing.Point(429, 49);
+            this.LbTitulo.Name = "LbTitulo";
+            this.LbTitulo.Size = new System.Drawing.Size(170, 20);
+            this.LbTitulo.TabIndex = 28;
+            this.LbTitulo.Text = "Hospital San Rafael";
             // 
             // label19
             // 
@@ -105,7 +115,7 @@
             this.label19.Dock = System.Windows.Forms.DockStyle.Right;
             this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label19.ForeColor = System.Drawing.Color.White;
-            this.label19.Location = new System.Drawing.Point(783, 0);
+            this.label19.Location = new System.Drawing.Point(995, 0);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(17, 20);
             this.label19.TabIndex = 30;
@@ -114,40 +124,33 @@
             // 
             // panel2
             // 
+            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel2.BackColor = System.Drawing.Color.Navy;
             this.panel2.Controls.Add(this.label19);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(800, 28);
+            this.panel2.Size = new System.Drawing.Size(1012, 38);
             this.panel2.TabIndex = 29;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Location = new System.Drawing.Point(6, 6);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(760, 409);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 24;
-            this.pictureBox1.TabStop = false;
             // 
             // frmprincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 488);
+            this.ClientSize = new System.Drawing.Size(1012, 691);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.label20);
+            this.Controls.Add(this.LbTitulo);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.PanelPrincipal);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmprincipal";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmprincipal";
             this.Load += new System.EventHandler(this.frmprincipal_Load);
             this.PanelPrincipal.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -155,10 +158,10 @@
 
         #endregion
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btnInicio;
         private System.Windows.Forms.Button button8;
         private System.Windows.Forms.Panel PanelPrincipal;
-        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label LbTitulo;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.PictureBox pictureBox1;

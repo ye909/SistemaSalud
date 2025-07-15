@@ -17,10 +17,17 @@ namespace SistemaSalud
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new frmprincipal());
-            Application.Run(new FrmLoguin());
-            //Application.Run(new Form1());
-          //  Application.Run(new frmRegistro());
+            Application.Run(new frmRegistro());
+          
+
+            //Application.Run(new frmContraseña()); 
+            //Application.Run(new frmCitasUser());
+
+            //Application.Run(new FrmCitas());
+      
+
+     
+
         }
     }
 }

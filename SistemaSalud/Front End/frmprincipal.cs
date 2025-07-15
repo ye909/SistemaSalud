@@ -30,16 +30,72 @@ namespace SistemaSalud.Front_End
 
         private void button4_Click(object sender, EventArgs e)
         {
+            this.Hide();
             FrmLoguin frmLoguin = new FrmLoguin();
             frmLoguin.ShowDialog();
-            this.Close();
+          
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
-            frmRegistro frmRegistro = new frmRegistro();
-            frmRegistro.ShowDialog();
-            this.Close();
+            this.Hide();
+            ocutarpictureBox();
+
+
+            //// Mostrar fondo oscuro
+
+            //Fondo fondo = new Fondo();         
+            //this.Show();
+
+            // Mostrar formulario encima
+            frmRegistro form2 = new frmRegistro();
+
+            //// Configurar para que aparezca centrado sobre el fondo
+            //form2.StartPosition = FormStartPosition.CenterScreen;
+
+            //// Establecer el dueño (owner) para que se quede al frente del fondo
+            //form2.Owner = fondo;
+
+            // Mostrar el formulario como modal
+            form2.ShowDialog();
+
+            //// Cuando se cierre Form2, cerramos el fondo
+            //fondo.Close();
         }
-    }
+
+        private void PanelPrincipal_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+       
+        public void ocutarpictureBox()
+        {
+            pictureBox1.Visible = false;
+            btnInicio.Visible = false;
+            LbTitulo.Visible = false;
+           // LbRegistro..Visible = false;
+            //label3.Visible = false;
+            //label4.Visible = false;
+            //label5.Visible = false;
+            //label6.Visible = false;
+            //label7.Visible = false;
+            //label8.Visible = false;
+            //label9.Visible = false;
+        }
+
+
+
+
+        //public void AbrirFormEnPanel(object formhijo)
+        //{
+        //    if (this.PanelPrincipal.Controls.Count > 0)
+        //        this.PanelPrincipal.Controls.RemoveAt(0);
+        //    Form fh = formhijo as Form;
+        //    fh.TopLevel = false;
+        //    fh.Dock = DockStyle.Fill;
+        //    this.PanelPrincipal.Controls.Add(fh);
+        //    this.PanelPrincipal.Tag = fh;
+        //    fh.Show();
+        //}
+}
 }

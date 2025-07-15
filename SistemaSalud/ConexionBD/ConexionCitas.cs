@@ -1,4 +1,5 @@
-﻿using SistemaSalud.Front_End;
+﻿using SistemaSalud.Controles;
+using SistemaSalud.Front_End;
 using SistemaSalud.Module;
 using System;
 using System.Collections;
@@ -8,6 +9,8 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace SistemaSalud.ConexionBD
 {
@@ -57,30 +60,18 @@ namespace SistemaSalud.ConexionBD
                 cmd.ExecuteNonQuery();
             }
         }
-        //public void insertResgistro(frmCitasUser datospersonales)
-        //{
-        //    using (SqlConnection conexion = new SqlConnection(Linkconexionestado))
-        //    {
-        //        SqlCommand cmd = new SqlCommand("insert into (Nombres, Apellidos, Documento, TipoDocumento, Telefono,Direccion,Genero)" +
-        //            "values(@Nombres, @Apellidos, @Documento, @TipoDocumento, @Telefono,@Direccion,@Genero )");
-        //        cmd.Parameters.AddWithValue("@Nombres", datospersonales.Nombres);
-        //        cmd.Parameters.AddWithValue("@Apellidos", datospersonales.Apellidos);
-        //        cmd.Parameters.AddWithValue("@TipoDocumento", datospersonales.TipoDocumento);
-        //        cmd.Parameters.AddWithValue("@Documento", datospersonales.Documento);
-        //        cmd.Parameters.AddWithValue("@Direccion", datospersonales.Direccion);
-        //        cmd.Parameters.AddWithValue("@Telefono", datospersonales.Telefono);
-        //        cmd.Parameters.AddWithValue("@TipoDocumento", datospersonales.Genero);
-        //        //cmd.Parameters.AddWithValue("@Genero", CbGenero.SelectedItem.ToString());
-        //        conexion.Open();
-        //        cmd.ExecuteNonQuery();
-        //    }
-        //}
+      
         public void  insertResgistro(RegistroUser datospersonales)
         {
             using (SqlConnection conexion =new SqlConnection(Linkconexionestado))
             {
-                SqlCommand cmd = new SqlCommand("insert into Registro (Nombres, Apellidos, Documento, TipoDocumento, Telefono,Direccion,Genero,Email,Contraseña))" +
-                    "values(@Nombres, @Apellidos, @Documento, @TipoDocumento, @Telefono,@Direccion,@Genero,@Email,@Contraseña) )", conexion);
+
+
+                SqlCommand cmd = new SqlCommand("insert into Registro (Nombres, Apellidos, Documento, TipoDocumento, Telefono,Direccion" +
+                    ",Genero,RH,Email,Contraseña,Eps,FechaNacimiento,NombresEmergencia,ApellidosEmergencia,TelefonoContactoEmergencia,  ParentescoContactoEmergencia, FechaRegistro))" +
+                    "values(@Nombres, @Apellidos, @Documento, @TipoDocumento, @Telefono,@Direccion,@Genero,@RH,@Email,@Contraseña," +
+                    "@Eps,@FechaNacimiento,@NombresEmergencia,ApellidosEmergencia" +
+                    "@TelefonoContactoEmergencia,  @ParentescoContactoEmergencia, @FechaRegistro) )", conexion);
                 cmd.Parameters.AddWithValue("@Nombres", datospersonales.Nombres);
                 cmd.Parameters.AddWithValue("@Apellidos", datospersonales.Apellidos);
                 cmd.Parameters.AddWithValue("@TipoDocumento", datospersonales.TipoDocumento);
@@ -90,6 +81,16 @@ namespace SistemaSalud.ConexionBD
                 cmd.Parameters.AddWithValue("@Genero", datospersonales.Genero);
                 cmd.Parameters.AddWithValue("@Email", datospersonales.Email);
                 cmd.Parameters.AddWithValue("@Contraseña", datospersonales.Contraseña);
+                cmd.Parameters.AddWithValue("@Eps", datospersonales.Eps);
+                cmd.Parameters.AddWithValue("@FechaNacimiento", datospersonales.FechaNacimiento); // Cambia esto según tu lógica
+                cmd.Parameters.AddWithValue("@NombresEmergencia", datospersonales.NombresEmergencia);
+                cmd.Parameters.AddWithValue("@ApellidosEmergencia", datospersonales.ApellidosEmergencia); 
+                cmd.Parameters.AddWithValue("@TelefonoContactoEmergencia", datospersonales.TelefonoContactoEmergencia); // Cambia esto según tu lógica
+                cmd.Parameters.AddWithValue("@ParentescoContactoEmergencia", datospersonales.ParentescoContactoEmergencia); // Cambia esto según tu lógica
+                cmd.Parameters.AddWithValue("@FechaRegistro", datospersonales.FechaRegistro); // Cambia esto según tu lógica
+
+
+
                 conexion.Open();
              //   cmd.ExecuteNonQuery();
             }

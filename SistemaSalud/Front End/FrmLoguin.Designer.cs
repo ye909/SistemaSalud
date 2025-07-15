@@ -34,15 +34,17 @@
             this.label20 = new System.Windows.Forms.Label();
             this.TxtEmail = new System.Windows.Forms.TextBox();
             this.label19 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.linkLabel2 = new System.Windows.Forms.LinkLabel();
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.x = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.ptCargar = new System.Windows.Forms.PictureBox();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptCargar)).BeginInit();
             this.SuspendLayout();
             // 
             // label23
@@ -101,16 +103,6 @@
             this.label19.TabIndex = 30;
             this.label19.Text = "Email";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Location = new System.Drawing.Point(284, 23);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(334, 400);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 39;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.linkLabel2);
@@ -122,6 +114,7 @@
             this.groupBox1.Size = new System.Drawing.Size(275, 392);
             this.groupBox1.TabIndex = 40;
             this.groupBox1.TabStop = false;
+            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // linkLabel2
             // 
@@ -132,6 +125,7 @@
             this.linkLabel2.TabIndex = 38;
             this.linkLabel2.TabStop = true;
             this.linkLabel2.Text = "¡ Olvide la Contraseña !";
+            this.linkLabel2.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel2_LinkClicked);
             // 
             // linkLabel1
             // 
@@ -169,12 +163,33 @@
             this.x.UseMnemonic = false;
             this.x.Click += new System.EventHandler(this.x_Click);
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Location = new System.Drawing.Point(284, 23);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(334, 400);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 39;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            // 
+            // ptCargar
+            // 
+            this.ptCargar.Location = new System.Drawing.Point(0, 3);
+            this.ptCargar.Name = "ptCargar";
+            this.ptCargar.Size = new System.Drawing.Size(620, 420);
+            this.ptCargar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.ptCargar.TabIndex = 39;
+            this.ptCargar.TabStop = false;
+            this.ptCargar.Visible = false;
+            // 
             // FrmLoguin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(620, 425);
+            this.Controls.Add(this.ptCargar);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.label19);
             this.Controls.Add(this.TxtEmail);
@@ -187,11 +202,12 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmLoguin";
             this.Load += new System.EventHandler(this.FrmLoguin_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ptCargar)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -210,5 +226,6 @@
         private System.Windows.Forms.Label x;
         private System.Windows.Forms.LinkLabel linkLabel2;
         private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.PictureBox ptCargar;
     }
 }

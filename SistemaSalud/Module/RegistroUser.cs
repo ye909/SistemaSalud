@@ -18,5 +18,18 @@ namespace SistemaSalud.Module
         public string Email { get; internal set; }
         public string Contraseña { get; set; }
         public string Eps { get; internal set; }
+        public string Estencion { get; internal set; }
+        public string Rutas { get; internal set; }
+        public string  FechaNacimiento { get;  set; }
+        public string TelefonoContactoEmergencia { get; internal set; }
+        public string ParentescoContactoEmergencia { get; internal set; }
+        public DateTime FechaRegistro { get; set; } = DateTime.Now;
+            
+        public string RH { get;  set; } // Tipo de sangre
+        public string ApellidosEmergencia { get;set; }
+        public string NombresEmergencia { get; set; }
+
+
+
     }
 }
