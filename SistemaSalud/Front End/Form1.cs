@@ -189,5 +189,10 @@ namespace SistemaSalud
             FrmHistoria historia = new FrmHistoria();
             Abrirpanel(historia);
         }
+
+        private void panelControl_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

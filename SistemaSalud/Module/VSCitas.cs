@@ -14,7 +14,7 @@ namespace SistemaSalud.Module
         public string TipoDocumento { get; set; }
         public string Telefono { get; set; }
         public string MotivoCita { get; set; }
-        public string FechaCita { get; set; }
+        public DateTime FechaCita { get; set; }
         public string PasoActual{ get; set; }
         public string Estado { get; internal set; }
         public string Horario { get; internal set; }
