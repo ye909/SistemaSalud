@@ -31,23 +31,23 @@ namespace SistemaSalud.Front_End
 
            
 
-            if (string.IsNullOrWhiteSpace(TxtEmail.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
-            {
-                MessageBox.Show("Los campos no deben estar vacíos.");
-                return;
-            }
+            //if (string.IsNullOrWhiteSpace(TxtEmail.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
+            //{
+            //    MessageBox.Show("Los campos no deben estar vacíos.");
+            //    return;
+            //}
 
-            RegistroUser loguinuser = new RegistroUser()
-            {
-                Email = TxtEmail.Text,
-                Contraseña = txtPassword.Text,
-            };
+            //RegistroUser loguinuser = new RegistroUser()
+            //{
+            //    Email = TxtEmail.Text,
+            //    Contraseña = txtPassword.Text,
+            //};
            
-            ConexionCitas conexionCitas = new ConexionCitas();
-            bool acceso = conexionCitas.ValidarLogin(loguinuser);
+            //ConexionCitas conexionCitas = new ConexionCitas();
+            //bool acceso = conexionCitas.ValidarLogin(loguinuser);
 
-            if (acceso)
-            {
+            //if (acceso)
+            //{
                 
            
                 if (!animacionYaMostrada)
@@ -64,17 +64,17 @@ namespace SistemaSalud.Front_End
 
                 this.Close();
             }
-            else
-            {
-                contador++; // Incrementar contador
-                TxtEmail.Clear();
-                txtPassword.Clear();
-                TxtEmail.Focus();
-                MessageBox.Show("El Email o Contraseña no es correcta");
+            //else
+            //{
+            //    contador++; // Incrementar contador
+            //    TxtEmail.Clear();
+            //    txtPassword.Clear();
+            //    TxtEmail.Focus();
+            //    MessageBox.Show("El Email o Contraseña no es correcta");
 
-            }
+        //    }
             
-        }
+        //}
 
         private void FrmLoguin_Load(object sender, EventArgs e)
         {
@@ -94,8 +94,10 @@ namespace SistemaSalud.Front_End
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+            this.Hide();
             frmRegistro frmRegistro = new frmRegistro();    
             frmRegistro.ShowDialog();
+         
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
@@ -115,11 +117,19 @@ namespace SistemaSalud.Front_End
 
         private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+            this.Hide();
             frmContraseña frmContraseña = new frmContraseña();
             frmContraseña.ShowDialog();
+           
+
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ptCargar_Click(object sender, EventArgs e)
         {
 
         }

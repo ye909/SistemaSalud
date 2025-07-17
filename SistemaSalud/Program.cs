@@ -20,7 +20,7 @@ namespace SistemaSalud
             //Application.Run(new frmRegistro());
           
 
-           Application.Run(new frmprincipal()); 
+           Application.Run(new FrmLoguin()); 
             //Application.Run(new frmCitasUser());
 
             //Application.Run(new FrmCitas());
