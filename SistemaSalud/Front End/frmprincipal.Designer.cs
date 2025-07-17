@@ -44,9 +44,9 @@
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Navy;
-            this.panel3.Location = new System.Drawing.Point(151, 72);
+            this.panel3.Location = new System.Drawing.Point(234, 72);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(770, 3);
+            this.panel3.Size = new System.Drawing.Size(600, 3);
             this.panel3.TabIndex = 25;
             // 
             // btnInicio
