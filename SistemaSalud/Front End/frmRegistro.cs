@@ -38,7 +38,8 @@ namespace SistemaSalud.Front_End
             nuevoRegistro.ApellidosEmergencia = TxtApellidosEmergencia.Text;
             nuevoRegistro.NombresEmergencia = TxtNombresEmergencia.Text;
             nuevoRegistro.FechaRegistro = DateTime.Now;
-            nuevoRegistro.RH = CbTipoSangre.ToString(); ;
+            nuevoRegistro.RH = CbTipoSangre.Text; // Corrección importante
+
 
             // Ahora sí, insertar
             conexion.insertResgistro(nuevoRegistro);
@@ -65,7 +66,7 @@ namespace SistemaSalud.Front_End
             if (string.IsNullOrEmpty(TxtApellido.Text))
             {
                 MessageBox.Show("Valida algun campo esta vasido");
-               
+
                 return;
 
             }
@@ -89,9 +90,10 @@ namespace SistemaSalud.Front_End
 
                 case 1:
                     // Guardar datos
+                 
                     nuevoRegistro.Nombres = TxtNombre.Text;
                     nuevoRegistro.Apellidos = TxtApellido.Text;
-                    nuevoRegistro.TipoDocumento = tipoDocumento2.ToString();
+                    nuevoRegistro.TipoDocumento = cbTipoDocumento.Text;
                     nuevoRegistro.Documento = TxtDocumentoR.Text;
                     nuevoRegistro.Direccion = TxtDirecccionR.Text;
                     nuevoRegistro.Telefono = TxtTelefonoR.Text;
@@ -177,10 +179,10 @@ namespace SistemaSalud.Front_End
 
                     Ralla1.ForeColor = Color.Green;
 
-             
                     nuevoRegistro.Rutas = TxtRuta.Text;
                     nuevoRegistro.Estencion = TxtEstencion.Text;
-                
+
+
                     label7.Visible = true;
                   
                     break;
@@ -288,10 +290,6 @@ namespace SistemaSalud.Front_End
             button1.Click += button2_Click_1;
 
 
-
-
-
-
         }
 
         private void button2_Click_1(object sender, EventArgs e)
@@ -299,11 +297,7 @@ namespace SistemaSalud.Front_End
             // Disminuir el paso actual
             pasoActual--;
 
-            // Asegurar que el paso no sea menor que 0
-            if (pasoActual < 0)
-                pasoActual = 0;
-
-          
+      
             // Mostrar el panel correspondiente
             switch (pasoActual)
             {
@@ -322,13 +316,26 @@ namespace SistemaSalud.Front_End
                     DatosCiente.Visible = false;
                     break;
 
-              
+              default:
+                    pasoActual = 0;
+                    validarPanel();
+                    break;
             }
         }
 
         private void TxtApellidosEmergencia_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+           Application.Exit();
+        }
+
+        private void label15_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

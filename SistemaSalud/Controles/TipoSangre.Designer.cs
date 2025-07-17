@@ -34,10 +34,11 @@
             // CbTipoSangre
             // 
             this.CbTipoSangre.FormattingEnabled = true;
-            this.CbTipoSangre.Location = new System.Drawing.Point(3, 3);
+            this.CbTipoSangre.Location = new System.Drawing.Point(0, 3);
             this.CbTipoSangre.Name = "CbTipoSangre";
-            this.CbTipoSangre.Size = new System.Drawing.Size(232, 21);
+            this.CbTipoSangre.Size = new System.Drawing.Size(158, 21);
             this.CbTipoSangre.TabIndex = 0;
+            this.CbTipoSangre.SelectedIndexChanged += new System.EventHandler(this.CbTipoSangre_SelectedIndexChanged);
             // 
             // TipoSangre
             // 
@@ -45,7 +46,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.CbTipoSangre);
             this.Name = "TipoSangre";
-            this.Size = new System.Drawing.Size(238, 31);
+            this.Size = new System.Drawing.Size(173, 27);
             this.Load += new System.EventHandler(this.TipoSangre_Load);
             this.ResumeLayout(false);
 

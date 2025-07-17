@@ -34,9 +34,9 @@
             // cbTipoDocumento
             // 
             this.cbTipoDocumento.FormattingEnabled = true;
-            this.cbTipoDocumento.Location = new System.Drawing.Point(6, 4);
+            this.cbTipoDocumento.Location = new System.Drawing.Point(3, 3);
             this.cbTipoDocumento.Name = "cbTipoDocumento";
-            this.cbTipoDocumento.Size = new System.Drawing.Size(156, 21);
+            this.cbTipoDocumento.Size = new System.Drawing.Size(224, 21);
             this.cbTipoDocumento.TabIndex = 0;
             // 
             // TipoDocumento
@@ -45,7 +45,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.cbTipoDocumento);
             this.Name = "TipoDocumento";
-            this.Size = new System.Drawing.Size(165, 31);
+            this.Size = new System.Drawing.Size(230, 31);
             this.Load += new System.EventHandler(this.TipoDocumento_Load);
             this.ResumeLayout(false);
 

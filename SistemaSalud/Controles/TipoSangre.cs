@@ -20,7 +20,7 @@ namespace SistemaSalud.Controles
         private void TipoSangre_Load(object sender, EventArgs e)
         {
             CbTipoSangre.Items.Clear(); // Limpia los elementos existentes en el ComboBox
-            CbTipoSangre.Items.Add("Seleccione el Tipo de Sangre");
+            CbTipoSangre.Items.Add("Seleccione Tipo Sangre");
             CbTipoSangre.Items.Add("A+");
             CbTipoSangre.Items.Add("A-");
             CbTipoSangre.Items.Add("B+");
@@ -29,7 +29,12 @@ namespace SistemaSalud.Controles
             CbTipoSangre.Items.Add("O-");
             CbTipoSangre.Items.Add("AB+");
             CbTipoSangre.Items.Add("AB-");
-            CbTipoSangre.SelectedIndex = 0; // Selecciona el primer elemento por defecto
+            CbTipoSangre.SelectedIndex = 0; // Selecciona el prim
+        }
+
+        private void CbTipoSangre_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

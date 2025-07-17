@@ -20,17 +20,13 @@ namespace SistemaSalud.Controles
 
         private void TipoDocumento_Load(object sender, EventArgs e)
         {
-            string Linkconexionestado = "Server=DESKTOP-9GDVFAJ\\SQLEXPRESS;Database=ControlesApp;Trusted_Connection=True";
-
-            using (SqlConnection conexion =new SqlConnection (Linkconexionestado))
-            {
-                SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM  TipoDocumento", conexion);
-                DataTable dataTable = new DataTable();
-                adapter.Fill(dataTable);
-                cbTipoDocumento.DataSource = dataTable;
-                cbTipoDocumento.DisplayMember = "Nombre"; // Nombre de la columna que quieres mostrar
-                cbTipoDocumento.ValueMember= "IdTipoDocumento"; // Nombre de la columna que quieres usar como valor
-            }
+            cbTipoDocumento.Items.Clear();
+            cbTipoDocumento.Items.Add("Seleciones el Documento");
+            cbTipoDocumento.Items.Add("Tarjeta de Identidad");
+            cbTipoDocumento.Items.Add("Pasaporte");
+            cbTipoDocumento.Items.Add("Registro");
+            cbTipoDocumento.Items.Add("Cedula Ciudadania");
+            cbTipoDocumento.SelectedIndex = 0;
         }
     }
 }
