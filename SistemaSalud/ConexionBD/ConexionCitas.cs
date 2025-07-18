@@ -32,6 +32,21 @@ namespace SistemaSalud.ConexionBD
             }
         }
 
+        public DataTable selectFormulacionMedica(string nombrePaciente)
+        {
+            using (SqlConnection conn = new SqlConnection(Linkconexionestado))
+            {
+                string query = "SELECT NombrePaciente, FechaAsignacion, NombreMedico, Tratamiento, Observaciones, Diagnostico, DocumentoPaciente, EspecialidadMedico, FechaConsulta " +
+                               "FROM FormulacionMedica WHERE NombrePaciente = @NombrePaciente";
+
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                da.SelectCommand.Parameters.AddWithValue("@NombrePaciente", nombrePaciente);
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
+        }
 
 
         public void InsertCitas(VSCitas CPersona)

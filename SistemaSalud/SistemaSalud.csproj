@@ -107,6 +107,18 @@
     <Compile Include="Front End\frmContraseña.Designer.cs">
       <DependentUpon>frmContraseña.cs</DependentUpon>
     </Compile>
+    <Compile Include="Front End\FrmFactura.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Front End\FrmFactura.Designer.cs">
+      <DependentUpon>FrmFactura.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Front End\FrmFormulacionMedica.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Front End\FrmFormulacionMedica.Designer.cs">
+      <DependentUpon>FrmFormulacionMedica.cs</DependentUpon>
+    </Compile>
     <Compile Include="Front End\FrmHistoria.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -118,12 +130,6 @@
     </Compile>
     <Compile Include="Front End\FrmLoguin.Designer.cs">
       <DependentUpon>FrmLoguin.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Front End\FrmMedicamento.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Front End\FrmMedicamento.Designer.cs">
-      <DependentUpon>FrmMedicamento.cs</DependentUpon>
     </Compile>
     <Compile Include="Front End\frmprincipal.cs">
       <SubType>Form</SubType>
@@ -175,14 +181,17 @@
     <EmbeddedResource Include="Front End\frmCitasUser.resx">
       <DependentUpon>frmCitasUser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Front End\FrmFactura.resx">
+      <DependentUpon>FrmFactura.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Front End\FrmFormulacionMedica.resx">
+      <DependentUpon>FrmFormulacionMedica.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Front End\FrmHistoria.resx">
       <DependentUpon>FrmHistoria.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Front End\FrmLoguin.resx">
       <DependentUpon>FrmLoguin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Front End\FrmMedicamento.resx">
-      <DependentUpon>FrmMedicamento.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Front End\frmprincipal.resx">
       <DependentUpon>frmprincipal.cs</DependentUpon>

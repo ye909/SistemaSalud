@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace SistemaSalud.Front_End
 {
-    public partial class FrmMedicamento : Form
+    public partial class FrmFactura : Form
     {
-        public FrmMedicamento()
+        public FrmFactura()
         {
             InitializeComponent();
         }

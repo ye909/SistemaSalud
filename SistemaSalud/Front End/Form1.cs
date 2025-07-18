@@ -164,7 +164,18 @@ namespace SistemaSalud
 
         private void button6_Click(object sender, EventArgs e)
         {
-          FrmHistoria frmHistoria = new FrmHistoria();  
+            if (button1 !=null)
+            {
+                button1.Visible = true;
+            }
+            else
+            {
+                MessageBox.Show("a");
+            }
+
+
+
+            FrmHistoria frmHistoria = new FrmHistoria();  
                         Abrirpanel(frmHistoria);
         }
         private void Abrirpanel(object hijo)
@@ -193,6 +204,12 @@ namespace SistemaSalud
         private void panelControl_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            FrmFormulacionMedica frmFormulacionMedica = new FrmFormulacionMedica();
+            frmFormulacionMedica.Show();
         }
     }
 }

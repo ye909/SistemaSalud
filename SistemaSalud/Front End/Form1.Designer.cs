@@ -37,6 +37,7 @@
             this.panelControl = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.button1 = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.panelControl.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -85,9 +86,9 @@
             this.button7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button7.Location = new System.Drawing.Point(213, 4);
             this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(104, 35);
+            this.button7.Size = new System.Drawing.Size(129, 35);
             this.button7.TabIndex = 27;
-            this.button7.Text = "Citas médicas";
+            this.button7.Text = "Cita médica";
             this.button7.UseVisualStyleBackColor = true;
             this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
@@ -122,6 +123,7 @@
             // 
             // panelControl
             // 
+            this.panelControl.Controls.Add(this.button1);
             this.panelControl.Controls.Add(this.panel1);
             this.panelControl.Controls.Add(this.button5);
             this.panelControl.Controls.Add(this.button6);
@@ -148,6 +150,20 @@
             this.groupBox1.Size = new System.Drawing.Size(1031, 514);
             this.groupBox1.TabIndex = 28;
             this.groupBox1.TabStop = false;
+            // 
+            // button1
+            // 
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Blue;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Location = new System.Drawing.Point(348, 4);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(139, 35);
+            this.button1.TabIndex = 28;
+            this.button1.Text = "Informacion  Cita";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // Form1
             // 
@@ -178,6 +194,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Button button1;
     }
 }
 
