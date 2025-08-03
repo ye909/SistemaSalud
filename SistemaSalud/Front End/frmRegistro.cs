@@ -25,27 +25,25 @@ namespace SistemaSalud.Front_End
         {
             InitializeComponent();
 
-            btnSiguiente1.Click += button1_Click;
-       
+            //btnSiguiente1.Click += button1_Click;
+            //btnsiguiente2.Click += button1_Click;
         }
         private int pasoActual = 0;
         private RegistroUser nuevoRegistro = new RegistroUser();
         private void button2_Click(object sender, EventArgs e)
         {
-            nuevoRegistro.FechaNacimiento = DtFecha.Value.ToString("yyyy-MM-dd");
-            nuevoRegistro.TelefonoContactoEmergencia = TxtTelefonoContactoEmergencia.Text;
-            nuevoRegistro.ParentescoContactoEmergencia = CbParentescoContactoEmergencia.Text;
-            nuevoRegistro.ApellidosEmergencia = TxtApellidosEmergencia.Text;
-            nuevoRegistro.NombresEmergencia = TxtNombresEmergencia.Text;
-            nuevoRegistro.FechaRegistro = DateTime.Now;
-            nuevoRegistro.RH = CbTipoSangre.Text; // Corrección importante
-
-
-            // Ahora sí, insertar
-            conexion.insertResgistro(nuevoRegistro);
-            MessageBox.Show("Registro exitoso. Por favor, inicie sesión para continuar.");
+       
+            //nuevoRegistro.TelefonoEmergencia = TxtTelefonoEmergencia.Text;
+            //nuevoRegistro.ParentescoEmergencia = TxtParentescoEmergencia.Text;
+            //nuevoRegistro.ApellidosEmergencia = TxtApellidosEmergencia.Text;
+            //nuevoRegistro.NombresEmergencia = TxtNombresEmergencia.Text;
+         
+            //conexion.insertResgistro(nuevoRegistro);
+          
             this.Hide();
-            new FrmLoguin().ShowDialog();
+            frmprincipal frm = new frmprincipal();
+            frm.ShowDialog();
+            this.Close();
 
 
 
@@ -63,37 +61,38 @@ namespace SistemaSalud.Front_End
         }
         private void btnSiguiente_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(TxtApellido.Text))
-            {
-                MessageBox.Show("Valida algun campo esta vasido");
+            //if (string.IsNullOrEmpty(TxtApellido.Text))
+            //{
+            //    MessageBox.Show("Valida algun campo esta vasido");
 
-                return;
+            //    return;
 
-            }
-            if (!int.TryParse(TxtTelefonoR.Text, out int telefono))
-            {
-                MessageBox.Show("El teléfono ingresado no es válido.");
-                return;
-            }
+            //}
+            //if (!int.TryParse(TxtTelefonoR.Text, out int telefono))
+            //{
+            //    MessageBox.Show("El teléfono ingresado no es válido.");
+            //    return;
+            //}
             pasoActual++;
 
-            // Limitar el número máximo de pasos
-            if (pasoActual > 3)
-                pasoActual = 3;
+    
+            if (pasoActual > 2)
+                pasoActual = 2;
 
-            // Mostrar el panel correspondiente y el PictureBox
+      
             switch (pasoActual)
             {
                 case 0:
                     PanelRegistro.Visible = true;
+                  
                     break;
 
                 case 1:
-                    // Guardar datos
-                 
+             
+
                     nuevoRegistro.Nombres = TxtNombre.Text;
                     nuevoRegistro.Apellidos = TxtApellido.Text;
-                    nuevoRegistro.TipoDocumento = cbTipoDocumento.Text;
+                    nuevoRegistro.TipoDocumento = TxtTipoDocumento.Text;
                     nuevoRegistro.Documento = TxtDocumentoR.Text;
                     nuevoRegistro.Direccion = TxtDirecccionR.Text;
                     nuevoRegistro.Telefono = TxtTelefonoR.Text;
@@ -102,23 +101,14 @@ namespace SistemaSalud.Front_End
                     nuevoRegistro.Contraseña = TxtPassword.Text;
                     nuevoRegistro.Eps = TxtEps.Text;
 
-                    // Mostrar p1
-                    P1.Visible = true;
-                    break;
-
-                case 2:
-                    // Mostrar p2
+                    //        // Mostrar p1
                     P2.Visible = true;
+                    Ralla1.BackColor = Color.Green;
+                    Ralla1.Visible= true;
+                    PanelRegistro2.Visible = true;
                     break;
 
-                case 3:
-                    DatosCiente.Visible = true;
-                  
-                    Ralla1.ForeColor = Color.Green;
-
-                    // Mostrar p3
-                    P3.Visible = true;
-                    break;
+     
             }
         }
 
@@ -127,29 +117,42 @@ namespace SistemaSalud.Front_End
             PanelRegistro.Visible = true;
             DatosCiente.Visible = false;
             panelArchivos.Visible = false;
-
+            PanelRegistro2.Visible = false;
         }
 
         private void frmRegistro_Load(object sender, EventArgs e)
         {
             validarPanel();
-
-
-
+            TipoDocumento();
+            Estado();
+            Role();
             VerImagen();
             Imagen();
+        }
+
+        private void TipoDocumento()
+        {
+            TxtTipoDocumento.Items.Clear();
+            TxtTipoDocumento.Items.Add("Selecione el Documento");
+            TxtTipoDocumento.Items.Add("Tarjeta de Identidad");
+            TxtTipoDocumento.Items.Add("Pasaporte");
+            TxtTipoDocumento.Items.Add("Registro Civil");
+            TxtTipoDocumento.Items.Add("Cedula Ciudadania");
+            TxtTipoDocumento.SelectedIndex = 0;
         }
         public void Imagen()
         {
             this.P1.Image = this.imBotones.Images[0];
             this.P2.Image = this.imBotones.Images[1];
             this.P3.Image = this.imBotones.Images[2];
+            this.P4.Image = this.imBotones.Images[3];
         }
         public void VerImagen()
         {
            
             this.P2.Visible = false;
             this.P3.Visible = false;
+            this.P4.Visible = false;
         }
         private void panelAvace1_Paint(object sender, PaintEventArgs e)
         {
@@ -163,38 +166,27 @@ namespace SistemaSalud.Front_End
    
             pasoActual++;
 
-            // Limitar el número máximo de pasos
-            if (pasoActual > 3)
-                pasoActual = 3;
-            // Mostrar el panel correspondiente
+            if (pasoActual > 1)
+                pasoActual = 1;
+
+
             switch (pasoActual)
             {
                 case 1:
-                    PanelRegistro.Visible = true;
-                    
-                    break;
-                case 2:
-                    panelArchivos.Visible = true;
-                    this.P2.Visible = true;
-
-                    Ralla1.ForeColor = Color.Green;
+                   
 
                     nuevoRegistro.Rutas = TxtRuta.Text;
                     nuevoRegistro.Estencion = TxtEstencion.Text;
 
-
-                    label7.Visible = true;
-                  
-                    break;
-                case 3:
+                    Ralla3.BackColor = Color.Green;
+                    Ralla3.Visible = true;
+                    P4.Visible = true;
                     DatosCiente.Visible = true;
-                    this.P3.Visible = true;
-                    LbRegistro.Visible = false;
-                    Ralla2.ForeColor = Color.Green;
+                
                     break;
-               
+
             }
-          
+
         }
 
         private void label16_Click(object sender, EventArgs e)
@@ -269,7 +261,35 @@ namespace SistemaSalud.Front_End
             CbGenero.Items.Add("Femenino");
             CbGenero.SelectedIndex = 0;
         }
+        private void Role()
+        {
+            CbRol.Items.Clear();
+            CbRol.Items.Add("Selecione el rol");
+            CbRol.Items.Add("Administrador");
+            CbRol.Items.Add("Medico");
+            CbRol.Items.Add("Paciente");
+            CbRol.SelectedIndex = 0;
 
+        }
+        private void Estado()
+        {
+            CbEstado.Items.Clear();
+            CbEstado.Items.Add("Selecione el estado");
+            CbEstado.Items.Add("Activo");
+            CbEstado.Items.Add("Inactivo");
+            CbEstado.Items.Add("Pendiente");
+            CbEstado.Items.Add("Cancelado");
+            CbEstado.Items.Add("Finalizado");
+            CbEstado.Items.Add("En espera");
+            CbEstado.Items.Add("En proceso");
+            CbEstado.Items.Add("No asistio");
+            CbEstado.Items.Add("Reprogramado");
+            CbEstado.Items.Add("Rechazado");
+         
+            CbEstado.SelectedIndex = 0;
+
+        }
+    
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
           
@@ -287,40 +307,40 @@ namespace SistemaSalud.Front_End
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            button1.Click += button2_Click_1;
+        
 
 
         }
 
         private void button2_Click_1(object sender, EventArgs e)
         {
-            // Disminuir el paso actual
-            pasoActual--;
+            //// Disminuir el paso actual
+            //pasoActual--;
 
       
-            // Mostrar el panel correspondiente
-            switch (pasoActual)
-            {
-                case 0:
-                    PanelRegistro.Visible = true;
-                    break;
+            //// Mostrar el panel correspondiente
+            //switch (pasoActual)
+            //{
+            //    case 0:
+            //        PanelRegistro.Visible = true;
+            //        break;
 
-                case 1:
-                    P2.Visible = false;
-                    panelArchivos.Visible = false;
-                    Ralla2.Visible = false;
-                    break;
+            //    case 1:
+            //        P2.Visible = false;
+            //        panelArchivos.Visible = false;
+            //        Ralla2.Visible = false;
+            //        break;
                
-                case 2:
-                    P3.Visible = false;
-                    DatosCiente.Visible = false;
-                    break;
+            //    case 2:
+            //        P3.Visible = false;
+            //        DatosCiente.Visible = false;
+            //        break;
 
-              default:
-                    pasoActual = 0;
-                    validarPanel();
-                    break;
-            }
+            //  default:
+            //        pasoActual = 0;
+            //        validarPanel();
+            //        break;
+            //}
         }
 
         private void TxtApellidosEmergencia_TextChanged(object sender, EventArgs e)
@@ -336,6 +356,156 @@ namespace SistemaSalud.Front_End
         private void label15_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void panel4_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void groupBox4_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox7_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label35_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void P3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnsiguiente2_Click(object sender, EventArgs e)
+        {
+            pasoActual++;
+
+            
+            if (pasoActual > 3)
+                pasoActual = 3;
+
+           
+            switch (pasoActual)
+            {
+                case 0:
+                    PanelRegistro.Visible = true;
+                    break;
+
+                case 1:
+                              
+
+                    // Mostrar p1
+                    P1.Visible = true;
+                    break;
+
+                case 2:
+
+                    nuevoRegistro.Nacionalidad = TxtNacionalidad.Text;
+                    nuevoRegistro.Ciudad = TxtCiudad.Text;
+                    nuevoRegistro.EstadoCivil = TxtEstadoCivil.Text;
+                    nuevoRegistro.Estado = CbEstado.Text;
+                    nuevoRegistro.Rol = CbRol.Text;
+                    nuevoRegistro.Alergias = TxtAlergias.Text;
+                    nuevoRegistro.EnfermedadesCronicas = TxtEnfermedadesCronicas.Text;
+                    nuevoRegistro.Medicamentos = TxtMedicamento.Text;
+                    nuevoRegistro.Peso = TxtPeso.Text;
+                    nuevoRegistro.Estatura = TxtEstatura.Text;
+                    nuevoRegistro.FechaRegistro = DtFechaRegistro.Value;
+                    nuevoRegistro.FechaNacimiento = DtFechanacimiento.Value.ToString("yyyy-MM-dd");
+
+                    Ralla2.BackColor = Color.Green;
+                    Ralla2.Visible = true;
+                    
+                    P3.Visible = true;
+                    
+                    panelArchivos.Visible = true;
+
+                    break;
+
+               
+            }
+        }
+
+        private void button4_Click_1(object sender, EventArgs e)
+        {
+           
+            
+
+        }
+
+        private void btnAnterior2_Click(object sender, EventArgs e)
+        {
+         
+                pasoActual--;
+
+            if (pasoActual < 0)
+                pasoActual = 0;
+
+            Ralla2.Visible = false;
+            P3.Visible = false;
+
+            switch (pasoActual)
+            {
+                case 0:
+
+                    panelArchivos.Visible = false;
+                    break;
+              
+            }
+        }
+
+        private void btnAnterior1_Click(object sender, EventArgs e)
+        {
+       
+            pasoActual--;
+
+            if (pasoActual < 0)
+                pasoActual = 0;
+
+            
+            P2.Visible = false;
+            Ralla1.Visible = false;
+            switch (pasoActual)
+            {
+                case 0:
+                    PanelRegistro2.Visible = false;
+                  
+                   
+               
+                    break;
+
+              
+            }
+        }
+
+        private void btnAnterior3_Click(object sender, EventArgs e)
+        {
+            pasoActual--;
+
+            if (pasoActual < 0)
+                pasoActual = 0;
+
+
+            P4.Visible = false;
+            Ralla3.Visible = false;
+            switch (pasoActual)
+            {
+                case 0:
+                    DatosCiente.Visible = false;
+
+                 
+
+                    break;
+
+
+            }
         }
     }
 }

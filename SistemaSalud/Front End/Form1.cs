@@ -209,7 +209,7 @@ namespace SistemaSalud
         private void button1_Click_1(object sender, EventArgs e)
         {
             FrmFormulacionMedica frmFormulacionMedica = new FrmFormulacionMedica();
-            frmFormulacionMedica.Show();
+            Abrirpanel(frmFormulacionMedica);
         }
     }
 }

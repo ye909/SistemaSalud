@@ -32,11 +32,12 @@
             this.label5 = new System.Windows.Forms.Label();
             this.TxtNombres = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.TxtObservacion = new System.Windows.Forms.TextBox();
+                this.TxtObservacion = new System.Windows.Forms.TextBox();
             this.label16 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.TxtApellidos = new System.Windows.Forms.TextBox();
             this.dtpFechaCita = new System.Windows.Forms.DateTimePicker();
+            this.CbHorario = new SistemaSalud.Controles.Horarios();
             this.label17 = new System.Windows.Forms.Label();
             this.TxtDocumento = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -47,8 +48,6 @@
             this.TxtMotivoCita = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.TxtTipoDocumento = new SistemaSalud.Controles.TipoDocumento();
-            this.CbHorario = new SistemaSalud.Controles.Horarios();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -76,14 +75,13 @@
             // 
             // TxtNombres
             // 
-            this.TxtNombres.Location = new System.Drawing.Point(60, 41);
+            this.TxtNombres.Location = new System.Drawing.Point(60, 44);
             this.TxtNombres.Name = "TxtNombres";
             this.TxtNombres.Size = new System.Drawing.Size(212, 20);
             this.TxtNombres.TabIndex = 3;
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.TxtTipoDocumento);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.TxtObservacion);
             this.groupBox1.Controls.Add(this.label16);
@@ -102,12 +100,13 @@
             this.groupBox1.Controls.Add(this.TxtMotivoCita);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Location = new System.Drawing.Point(90, 29);
+            this.groupBox1.Location = new System.Drawing.Point(60, 40);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(660, 494);
+            this.groupBox1.Size = new System.Drawing.Size(660, 483);
             this.groupBox1.TabIndex = 25;
             this.groupBox1.TabStop = false;
             // 
+    
             // TxtObservacion
             // 
             this.TxtObservacion.Location = new System.Drawing.Point(60, 314);
@@ -149,6 +148,13 @@
             this.dtpFechaCita.Name = "dtpFechaCita";
             this.dtpFechaCita.Size = new System.Drawing.Size(212, 20);
             this.dtpFechaCita.TabIndex = 21;
+            // 
+            // CbHorario
+            // 
+            this.CbHorario.Location = new System.Drawing.Point(60, 231);
+            this.CbHorario.Name = "CbHorario";
+            this.CbHorario.Size = new System.Drawing.Size(207, 31);
+            this.CbHorario.TabIndex = 16;
             // 
             // label17
             // 
@@ -242,25 +248,11 @@
             this.label2.TabIndex = 4;
             this.label2.Text = "Tipo Documento";
             // 
-            // TxtTipoDocumento
-            // 
-            this.TxtTipoDocumento.Location = new System.Drawing.Point(376, 168);
-            this.TxtTipoDocumento.Name = "TxtTipoDocumento";
-            this.TxtTipoDocumento.Size = new System.Drawing.Size(235, 31);
-            this.TxtTipoDocumento.TabIndex = 24;
-            // 
-            // CbHorario
-            // 
-            this.CbHorario.Location = new System.Drawing.Point(60, 231);
-            this.CbHorario.Name = "CbHorario";
-            this.CbHorario.Size = new System.Drawing.Size(207, 31);
-            this.CbHorario.TabIndex = 16;
-            // 
             // FrmCitas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 535);
+            this.ClientSize = new System.Drawing.Size(788, 535);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label18);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -278,8 +270,7 @@
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox TxtNombres;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private Controles.TipoDocumento TxtTipoDocumento;
+        private System.Windows.Forms.GroupBox groupBox1;    
         private System.Windows.Forms.TextBox TxtObservacion;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Button button1;

@@ -35,18 +35,18 @@
             this.TxtEmail = new System.Windows.Forms.TextBox();
             this.label19 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.ptCargar = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.linkLabel2 = new System.Windows.Forms.LinkLabel();
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.x = new System.Windows.Forms.Label();
-            this.ptCargar = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.groupBox1.SuspendLayout();
-            this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ptCargar)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // button4
@@ -116,6 +116,27 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
+            // ptCargar
+            // 
+            this.ptCargar.Location = new System.Drawing.Point(-4, -20);
+            this.ptCargar.Name = "ptCargar";
+            this.ptCargar.Size = new System.Drawing.Size(808, 534);
+            this.ptCargar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.ptCargar.TabIndex = 39;
+            this.ptCargar.TabStop = false;
+            this.ptCargar.Visible = false;
+            this.ptCargar.Click += new System.EventHandler(this.ptCargar_Click);
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
+            this.pictureBox2.Location = new System.Drawing.Point(105, 32);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(113, 91);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 39;
+            this.pictureBox2.TabStop = false;
+            // 
             // linkLabel2
             // 
             this.linkLabel2.AutoSize = true;
@@ -163,17 +184,6 @@
             this.x.UseMnemonic = false;
             this.x.Click += new System.EventHandler(this.x_Click);
             // 
-            // ptCargar
-            // 
-            this.ptCargar.Location = new System.Drawing.Point(-4, -20);
-            this.ptCargar.Name = "ptCargar";
-            this.ptCargar.Size = new System.Drawing.Size(808, 534);
-            this.ptCargar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.ptCargar.TabIndex = 39;
-            this.ptCargar.TabStop = false;
-            this.ptCargar.Visible = false;
-            this.ptCargar.Click += new System.EventHandler(this.ptCargar_Click);
-            // 
             // pictureBox1
             // 
             this.pictureBox1.Location = new System.Drawing.Point(333, 25);
@@ -183,16 +193,6 @@
             this.pictureBox1.TabIndex = 39;
             this.pictureBox1.TabStop = false;
             this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(105, 32);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(113, 91);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox2.TabIndex = 39;
-            this.pictureBox2.TabStop = false;
             // 
             // FrmLoguin
             // 
@@ -210,11 +210,11 @@
             this.Load += new System.EventHandler(this.FrmLoguin_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ptCargar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ptCargar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
         }

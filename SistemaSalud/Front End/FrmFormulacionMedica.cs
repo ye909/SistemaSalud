@@ -19,11 +19,11 @@ namespace SistemaSalud.Front_End
 
         private void button1_Click(object sender, EventArgs e)
         {
-            //if (string.IsNullOrEmpty(TxtNombrePaciente.Text)&& string.IsNullOrEmpty(TxtDocumentopaciente.Text))
-            //{
-            //    MessageBox.Show("Los campos no pueden estar Vacidos");
-            //    return; 
-            //}
+            if (string.IsNullOrEmpty(TxtNombrePaciente.Text) && string.IsNullOrEmpty(TxtDocumentopaciente.Text))
+            {
+                MessageBox.Show("Los campos no pueden estar Vacidos");
+                return;
+            }
             MessageBox.Show("aa");
            
             string nombre = TxtNombrePaciente.Text.Trim();  // Suponiendo que el nombre viene de un TextBox
@@ -38,7 +38,7 @@ namespace SistemaSalud.Front_End
                   
                     DataRow fila = tipo.Rows[0];  // Obtener la primera fila
 
-
+                    LbMoivoCita.Text = fila["MotivoCita"].ToString(); 
                     LbNombre.Text = fila["NombrePaciente"].ToString();
                    LbFechaAsignada.Text = Convert.ToDateTime(fila["FechaAsignacion"]).ToString("dd/MM/yyyy");
                     LbNombreMedico.Text = fila["NombreMedico"].ToString();

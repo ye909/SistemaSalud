@@ -24,8 +24,8 @@ namespace SistemaSalud.Front_End
 
         private void frmprincipal_Load(object sender, EventArgs e)
         {
-            string imaggesfondo = @"C:\Users\alexy\OneDrive\Imágenes\Mujeres enfermeras.png";
-            pictureBox1.Image =Image.FromFile(imaggesfondo);
+                string imaggesfondo = @"C:\Users\alexy\OneDrive\Imágenes\Muejeres salud.png ";
+               pictureBox1.Image =Image.FromFile(imaggesfondo);
         }
 
         private void button4_Click(object sender, EventArgs e)

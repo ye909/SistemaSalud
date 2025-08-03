@@ -36,7 +36,7 @@ namespace SistemaSalud.ConexionBD
         {
             using (SqlConnection conn = new SqlConnection(Linkconexionestado))
             {
-                string query = "SELECT NombrePaciente, FechaAsignacion, NombreMedico, Tratamiento, Observaciones, Diagnostico, DocumentoPaciente, EspecialidadMedico, FechaConsulta " +
+                string query = "SELECT NombrePaciente,MotivoCita, FechaAsignacion, NombreMedico, Tratamiento, Observaciones, Diagnostico, DocumentoPaciente, EspecialidadMedico, FechaConsulta " +
                                "FROM FormulacionMedica WHERE NombrePaciente = @NombrePaciente";
 
                 SqlDataAdapter da = new SqlDataAdapter(query, conn);
@@ -81,16 +81,16 @@ namespace SistemaSalud.ConexionBD
             using (SqlConnection conexion = new SqlConnection(Linkconexionestado))
             {
                 SqlCommand cmd = new SqlCommand(@"
-            INSERT INTO Registro (
+            INSERT INTO RegistroUsuarioSalud (
                 Nombres, Apellidos, Documento, TipoDocumento, Telefono, Direccion,
-                Genero, RH, Email, Contraseña, Eps, FechaNacimiento,
-                NombresEmergencia, ApellidosEmergencia, TelefonoContactoEmergencia,
-                ParentescoContactoEmergencia, FechaRegistro
+                Genero, Email, Contraseña, Eps, FechaNacimiento,
+                NombresEmergencia, ApellidosEmergencia, TelefonoEmergencia,
+                ParentescoEmergencia, FechaRegistro
             ) VALUES (
                 @Nombres, @Apellidos, @Documento, @TipoDocumento, @Telefono, @Direccion,
-                @Genero, @RH, @Email, @Contraseña, @Eps, @FechaNacimiento,
-                @NombresEmergencia, @ApellidosEmergencia, @TelefonoContactoEmergencia,
-                @ParentescoContactoEmergencia, @FechaRegistro
+                @Genero, @Email, @Contraseña, @Eps, @FechaNacimiento,
+                @NombresEmergencia, @ApellidosEmergencia, @TelefonoEmergencia,
+                @ParentescoEmergencia, @FechaRegistro
             )", conexion);
 
                 cmd.Parameters.AddWithValue("@Nombres", datospersonales.Nombres);
@@ -100,16 +100,32 @@ namespace SistemaSalud.ConexionBD
                 cmd.Parameters.AddWithValue("@Telefono", datospersonales.Telefono);
                 cmd.Parameters.AddWithValue("@Direccion", datospersonales.Direccion);
                 cmd.Parameters.AddWithValue("@Genero", datospersonales.Genero);
-                cmd.Parameters.AddWithValue("@RH", datospersonales.RH);
                 cmd.Parameters.AddWithValue("@Email", datospersonales.Email);
                 cmd.Parameters.AddWithValue("@Contraseña", datospersonales.Contraseña);
                 cmd.Parameters.AddWithValue("@Eps", datospersonales.Eps);
+
+                cmd.Parameters.AddWithValue("@Estado", datospersonales.Estado);
+                cmd.Parameters.AddWithValue("@Ciudad", datospersonales.Ciudad);
+                cmd.Parameters.AddWithValue("@EstadoCivil", datospersonales.EstadoCivil);
+                cmd.Parameters.AddWithValue("@Nacionalidad", datospersonales.Nacionalidad);
+                cmd.Parameters.AddWithValue("@Alergias", datospersonales.Alergias);
+                cmd.Parameters.AddWithValue("@Medicamentos", datospersonales.Medicamentos);
+                cmd.Parameters.AddWithValue("@Peso", datospersonales.Peso);
+                cmd.Parameters.AddWithValue("@Estatura", datospersonales.Estatura);
+                cmd.Parameters.AddWithValue("@EnfermedadesCronicas", datospersonales.EnfermedadesCronicas);
+                cmd.Parameters.AddWithValue("@FechaRegistro", datospersonales.FechaRegistro);
                 cmd.Parameters.AddWithValue("@FechaNacimiento", datospersonales.FechaNacimiento);
+                cmd.Parameters.AddWithValue("@Rol", datospersonales.Rol);
+
+                cmd.Parameters.AddWithValue("@Estencion", datospersonales.Estencion);
+                cmd.Parameters.AddWithValue("@Rutas", datospersonales.Rutas);
+
                 cmd.Parameters.AddWithValue("@NombresEmergencia", datospersonales.NombresEmergencia);
                 cmd.Parameters.AddWithValue("@ApellidosEmergencia", datospersonales.ApellidosEmergencia);
-                cmd.Parameters.AddWithValue("@TelefonoContactoEmergencia", datospersonales.TelefonoContactoEmergencia);
-                cmd.Parameters.AddWithValue("@ParentescoContactoEmergencia", datospersonales.ParentescoContactoEmergencia);
-                cmd.Parameters.AddWithValue("@FechaRegistro", datospersonales.FechaRegistro);
+                cmd.Parameters.AddWithValue("@TelefonoEmergencia", datospersonales.TelefonoEmergencia);
+                cmd.Parameters.AddWithValue("@ParentescoEmergencia", datospersonales.ParentescoEmergencia);
+               
+
 
                 conexion.Open();
                 cmd.ExecuteNonQuery();

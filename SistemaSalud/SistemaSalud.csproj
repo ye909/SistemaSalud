@@ -59,12 +59,6 @@
     <Compile Include="Controles\Horarios.Designer.cs">
       <DependentUpon>Horarios.cs</DependentUpon>
     </Compile>
-    <Compile Include="Controles\TipoDocumento.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Controles\TipoDocumento.Designer.cs">
-      <DependentUpon>TipoDocumento.cs</DependentUpon>
-    </Compile>
     <Compile Include="Controles\TipoSangre.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -107,12 +101,6 @@
     <Compile Include="Front End\frmContraseña.Designer.cs">
       <DependentUpon>frmContraseña.cs</DependentUpon>
     </Compile>
-    <Compile Include="Front End\FrmFactura.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Front End\FrmFactura.Designer.cs">
-      <DependentUpon>FrmFactura.cs</DependentUpon>
-    </Compile>
     <Compile Include="Front End\FrmFormulacionMedica.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -143,6 +131,18 @@
     <Compile Include="Front End\frmRegistro.Designer.cs">
       <DependentUpon>frmRegistro.cs</DependentUpon>
     </Compile>
+    <Compile Include="Front End\Informacion Eps\FrmMedico.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Front End\Informacion Eps\FrmMedico.Designer.cs">
+      <DependentUpon>FrmMedico.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Front End\Informacion Eps\FrmPrincpialSalud.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Front End\Informacion Eps\FrmPrincpialSalud.Designer.cs">
+      <DependentUpon>FrmPrincpialSalud.cs</DependentUpon>
+    </Compile>
     <Compile Include="Front End\Settings1.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
@@ -159,9 +159,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controles\Horarios.resx">
       <DependentUpon>Horarios.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Controles\TipoDocumento.resx">
-      <DependentUpon>TipoDocumento.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controles\TipoSangre.resx">
       <DependentUpon>TipoSangre.cs</DependentUpon>
@@ -181,9 +178,6 @@
     <EmbeddedResource Include="Front End\frmCitasUser.resx">
       <DependentUpon>frmCitasUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Front End\FrmFactura.resx">
-      <DependentUpon>FrmFactura.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Front End\FrmFormulacionMedica.resx">
       <DependentUpon>FrmFormulacionMedica.cs</DependentUpon>
     </EmbeddedResource>
@@ -198,6 +192,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Front End\frmRegistro.resx">
       <DependentUpon>frmRegistro.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Front End\Informacion Eps\FrmPrincpialSalud.resx">
+      <DependentUpon>FrmPrincpialSalud.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

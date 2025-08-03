@@ -25,7 +25,7 @@ namespace SistemaSalud.Front_End
         private void button1_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(TxtNombres.Text) || string.IsNullOrEmpty(TxtApellidos.Text) || string.IsNullOrEmpty(TxtDocumento.Text) ||
-                string.IsNullOrEmpty(TxtTipoDocumento.Text) || string.IsNullOrEmpty(TxtTelefono.Text) || string.IsNullOrEmpty(TxtMotivoCita.Text) ||
+             string.IsNullOrEmpty(TxtTelefono.Text) || string.IsNullOrEmpty(TxtMotivoCita.Text) ||
                 string.IsNullOrEmpty(TxtObservacion.Text))
             {
 
@@ -47,7 +47,7 @@ namespace SistemaSalud.Front_End
             cista.Nombres= TxtNombres.Text;
             cista.Apellidos= TxtApellidos.Text;
             cista.Documento= TxtDocumento.Text;
-            cista.TipoDocumento = TxtTipoDocumento.Text;
+            //cista.TipoDocumento = TxtTipoDocumento.Text;
             cista.Telefono=TxtTelefono.Text;
             cista.MotivoCita = TxtMotivoCita.Text;
             cista.Horario = CbHorario.Text;

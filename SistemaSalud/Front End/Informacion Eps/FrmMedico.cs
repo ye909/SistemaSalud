@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SistemaSalud.Front_End
+namespace SistemaSalud.Front_End.Informacion_Eps
 {
-    public partial class FrmFactura : Form
+    public partial class FrmMedico : Form
     {
-        public FrmFactura()
+        public FrmMedico()
         {
             InitializeComponent();
         }
